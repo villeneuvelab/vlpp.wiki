@@ -8,7 +8,7 @@ Follow the instructions from [here](https://github.com/villeneuvelab/documentati
 
 ## Get the data
 
-First, you have to set up a directory to do the tutorial, get the data and create a working_dir.
+First, you have to setup a directory to do the tutorial, get the data and create a working_dir
 
 ```
 $ cd /gs/scratch/<username>
@@ -31,7 +31,7 @@ PreventAD_963665_NAV_4D.mnc  PreventAD_963665_YNGVI00
 
 # Minc to NIfTI conversion
 
-Your data needs to be convert to NIfTI format.
+The data needs to be convert to the NIfTI format to be handle by softwares like SPM
 
 ```
 $ mnc2nii -nii -short ../data/suj01/PreventAD_963665_NAV_4D.mnc PreventAD_963665_NAV_4D.nii
@@ -46,13 +46,15 @@ total 29M
 -rw-r--r-- 1 cbedetti yai-974-01 29M Jun  5 14:31 PreventAD_963665_NAV_4D.nii.gz
 ```
 
-You can view it with freeview: `freeview PreventAD_963665_NAV_4D.nii.gz` (change the max value to 500)
+You can view it with freeview: `$ freeview PreventAD_963665_NAV_4D.nii.gz` (change the max value to 500)
 
 Play with the viewer. How many frames there is ? What can we say about the image ?
 
+[If you want to know more about freeview](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeviewGuide/FreeviewGeneralUsage)
+
 # Smoothing
 
-In this step, the pet images are smoothed with a gaussian kernel (fwhm=6)
+In this step, the pet images are smoothed with a gaussian kernel (fwhm=6) and a 3D mean over time image is created from the 4D image
 
 ```
 $ fslmaths PreventAD_963665_NAV_4D.nii.gz -kernel gauss 2.548 -fmean PreventAD_963665_NAV_4D_smooth.nii.gz
@@ -64,9 +66,11 @@ $ fslmaths PreventAD_963665_NAV_4D_smooth.nii.gz -Tmean PreventAD_963665_NAV_3D_
 ```
 The first command could take several minutes.
 
-It's important to look at your data. The more the better. Open `PreventAD_963665_NAV_4D_smooth.nii.gz` and/or `PreventAD_963665_NAV_3D_smooth.nii.gz` to check if his step has been done properly.
+It's important to look at your data. The more the better. Open `PreventAD_963665_NAV_4D_smooth.nii.gz` and/or `PreventAD_963665_NAV_3D_smooth.nii.gz` with freeview to check if this step has been done properly.
 
 # PET registration to the anatomical image
+
+This step transform the pet data from the pet-space to the freesurfer-space.
 
 ```
 $ mri_convert -i ../data/suj01/PreventAD_963665_YNGVI00/mri/T1.mgz -o PreventAD_963665_T1w.nii
@@ -75,12 +79,20 @@ $ cp ../scripts/suj01/coregister.m .
 $ matlab -nodisplay < coregister.m
 ```
 
-The last command last several minutes
+The matlab command could last several minutes
 
 ```
 $ gzip PreventAD_963665_T1w.nii
 $ gzip rPreventAD_963665_NAV_3D_smooth.nii
+$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz
 ```
 
+Play with the opacity to check the registration
 
+## Aparc_aseg atlas
+
+```
+$ mri_convert -i ../data/suj01/PreventAD_963665_YNGVI00/mri/aparc+aseg.mgz -o PreventAD_963665_atlas.nii.gz
+$ freeview rPreventAD_963665_NAV_3D_smooth.nii.gz PreventAD_963665_atlas.nii.gz:colormap=lut
+```
 
