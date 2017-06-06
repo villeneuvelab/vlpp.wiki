@@ -1,7 +1,5 @@
 # Set-up on guillimin
 
-If you have access of guillimin cluster, create a new session and follow the instructions
-
 ## Softwares access
 
 Follow the instructions from [here](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares)
