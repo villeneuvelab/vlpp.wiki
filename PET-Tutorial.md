@@ -1,6 +1,6 @@
 In this tutorial, commands will be given to you to execute on the server. These commands begin with the `$` sign. You should type what comes after the `$` sign.
 
-# Set-up on guillimin
+# Setup on guillimin
 
 ## Softwares access
 
