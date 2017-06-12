@@ -76,14 +76,11 @@ $ mri_convert -i ../data/suj01/PreventAD_963665_YNGVI00/mri/T1.mgz -o PreventAD_
 $ gzip -d PreventAD_963665_NAV_3D_smooth.nii.gz
 $ cp ../scripts/suj01/coregister.m .
 $ matlab -nodisplay < coregister.m
-```
-
-The matlab command could last several minutes.
-
-```
 $ gzip PreventAD_963665_T1w.nii
 $ gzip rPreventAD_963665_NAV_3D_smooth.nii
 ```
+
+The matlab command could last several minutes.
 
 Open the T1w image and the registered pet image in the same viewer (`$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz`). Play with the opacity to check the registration quality.
 
