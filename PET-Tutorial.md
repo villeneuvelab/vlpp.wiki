@@ -54,17 +54,16 @@ Play with the viewer. How many frames there is ? What can we say about the image
 
 # Smoothing
 
-In this step, the pet images are smoothed with a gaussian kernel (fwhm=6) and a 3D mean over time image is created from the 4D image
+In this step, we will do two things:
+
+- smooth the image with a gaussian kernel (fwhm=6)
+- compute the mean over time from the 4D image
 
 ```
 $ fslmaths PreventAD_963665_NAV_4D.nii.gz -kernel gauss 2.548 -fmean PreventAD_963665_NAV_4D_smooth.nii.gz
-++ WARNING: nifti_read_buffer(PreventAD_963665_NAV_4D.nii.gz):
-   data bytes needed = 27131904
-   data bytes input  = 27131900
-   number missing    = 4 (set to 0)
 $ fslmaths PreventAD_963665_NAV_4D_smooth.nii.gz -Tmean PreventAD_963665_NAV_3D_smooth.nii.gz
 ```
-The first command could take several minutes.
+The first command could take several minutes, ignore the warning message.
 
 It's important to look at your data. The more the better. Open `PreventAD_963665_NAV_4D_smooth.nii.gz` and/or `PreventAD_963665_NAV_3D_smooth.nii.gz` with freeview to check if this step has been done properly.
 
