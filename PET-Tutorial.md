@@ -82,7 +82,7 @@ $ gzip rPreventAD_963665_NAV_3D_smooth.nii
 
 The matlab command could last several minutes.
 
-Open the T1w image and the registered pet image in the same viewer (`$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz &`). Play with the opacity to check the registration quality.
+Open the T1w image and the registered pet image in the same viewer (`$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz &`). Select the colormap "GE Color" for the registered pet image. Play with the opacity to check the registration quality.
 
 ## Aparc_aseg atlas
 
