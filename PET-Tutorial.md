@@ -39,7 +39,7 @@ $ gzip PreventAD_963665_NAV_4D.nii
 $ fslmaths PreventAD_963665_NAV_4D.nii.gz -nan PreventAD_963665_NAV_4D.nii.gz
 ```
 
-Your image should be around ~30Mo
+Ignore the warning message, your image should be around ~30Mo
 
 ```
 $ ls -lh
@@ -64,7 +64,7 @@ In this step, we will do two things:
 $ fslmaths PreventAD_963665_NAV_4D.nii.gz -kernel gauss 2.548 -fmean PreventAD_963665_NAV_4D_smooth.nii.gz
 $ fslmaths PreventAD_963665_NAV_4D_smooth.nii.gz -Tmean PreventAD_963665_NAV_3D_smooth.nii.gz
 ```
-The first command could take several minutes, ignore the warning message.
+The first command could take several minutes.
 
 It's important to look at your data. The more the better. Open `PreventAD_963665_NAV_4D_smooth.nii.gz` and/or `PreventAD_963665_NAV_3D_smooth.nii.gz` to check if these steps have been done properly.
 
