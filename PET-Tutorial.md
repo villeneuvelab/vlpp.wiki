@@ -2,11 +2,11 @@ In this tutorial, commands will be given to you to execute on the server. These 
 
 # Setup on guillimin
 
-## Softwares access
+### Softwares access
 
 Follow the instructions from [here](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares)
 
-## Get the data
+### Get the data
 
 First, you have to setup a directory to do the tutorial, get the data and create a working_dir
 
@@ -99,7 +99,9 @@ Play with opacity. Locate the indexes of the left and right cerebellum cortex.
 
 # Standardized Uptake Value ratio (SUVr)
 
-SUVr is the ratio of the SUV from two different regions within the same TEP image
+SUVr is the ratio of the SUV from two different regions within the same TEP image. In this example, we will use the cerebellum cortex as the reference region. We first need to create a mask of this region from the freesurfer atlas, then compute the SUV average inside this region and finally divide the TEP image by the average.
+
+### Mask and average computation
 
 ```
 $ fslmaths PreventAD_963665_atlas.nii.gz -thr 8 -uthr 8 -bin left-cerebellum-cortex.nii.gz
@@ -107,6 +109,8 @@ $ fslmaths PreventAD_963665_atlas.nii.gz -thr 47 -uthr 47 -bin right-cerebellum-
 $ fslmaths left-cerebellum-cortex.nii.gz -add right-cerebellum-cortex.nii.gz -bin PreventAD_963665_cerebellum-cortex.nii.gz
 $ fslmeants -i rPreventAD_963665_NAV_3D_smooth.nii.gz -m PreventAD_963665_cerebellum-cortex.nii.gz -o mean_uptake_cerebellum-cortex.txt
 ```
+
+Check the cerebellum cortex mask. Open it on top of your TEP image (`rPreventAD_963665_NAV_3D_smooth.nii.gz`).
 
 ```
 $ cat mean_uptake_cerebellum-cortex.txt
