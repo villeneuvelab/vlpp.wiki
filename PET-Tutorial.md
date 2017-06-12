@@ -36,6 +36,7 @@ The data needs to be convert to the NIfTI format to be handle by softwares like 
 ```
 $ mnc2nii -nii -short ../data/suj01/PreventAD_963665_NAV_4D.mnc PreventAD_963665_NAV_4D.nii
 $ gzip PreventAD_963665_NAV_4D.nii
+$ fslmaths PreventAD_963665_NAV_4D.nii.gz -nan
 ```
 
 Your image should be around ~30Mo
@@ -84,7 +85,7 @@ The matlab command could last several minutes.
 
 Open the T1w image and the registered pet image in the same viewer (`$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz &`). Select the colormap "GE Color" for the registered pet image. Play with the opacity to check the registration quality.
 
-## Aparc_aseg atlas
+### Aparc_aseg atlas
 
 Now that the pet image is in the freesurfer-space, it is possible to use the freesurfer atlas.
 
@@ -93,3 +94,11 @@ $ mri_convert -i ../data/suj01/PreventAD_963665_YNGVI00/mri/aparc+aseg.mgz -o Pr
 $ freeview rPreventAD_963665_NAV_3D_smooth.nii.gz PreventAD_963665_atlas.nii.gz:colormap=lut
 ```
 
+# Standardized Uptake Value ratio (SUVr)
+
+```
+$ fslmaths PreventAD_963665_atlas.nii.gz -thr 8 -uthr 8 -bin left-cerebellum-cortex.nii.gz
+$ fslmaths PreventAD_963665_atlas.nii.gz -thr 47 -uthr 47 -bin right-cerebellum-cortex.nii.gz
+$ fslmaths left-cerebellum-cortex.nii.gz -add right-cerebellum-cortex.nii.gz -bin PreventAD_963665_cerebellum-cortex.nii.gz
+$ 
+```
