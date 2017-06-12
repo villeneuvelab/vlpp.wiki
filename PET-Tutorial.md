@@ -101,5 +101,16 @@ $ freeview rPreventAD_963665_NAV_3D_smooth.nii.gz PreventAD_963665_atlas.nii.gz:
 $ fslmaths PreventAD_963665_atlas.nii.gz -thr 8 -uthr 8 -bin left-cerebellum-cortex.nii.gz
 $ fslmaths PreventAD_963665_atlas.nii.gz -thr 47 -uthr 47 -bin right-cerebellum-cortex.nii.gz
 $ fslmaths left-cerebellum-cortex.nii.gz -add right-cerebellum-cortex.nii.gz -bin PreventAD_963665_cerebellum-cortex.nii.gz
-$ 
+$ fslmeants -i rPreventAD_963665_NAV_3D_smooth.nii.gz -m PreventAD_963665_cerebellum-cortex.nii.gz -o mean_uptake_cerebellum-cortex.txt
 ```
+
+```
+$ cat mean_uptake_cerebellum-cortex.txt
+$ fslmaths rPreventAD_963665_NAV_3D_smooth.nii.gz -div <value> rPreventAD_963665_NAV_3D_smooth_suvr.nii.gz
+```
+
+```
+$ mri_segstats --ctab-default --excludeid 0 --i rPreventAD_963665_NAV_3D_smooth_suvr.nii.gz --seg PreventAD_963665_atlas.nii.gz --sum summary_suvr.stats
+```
+
+The mri_segstats command could last several minutes.
