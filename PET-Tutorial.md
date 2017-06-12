@@ -110,12 +110,16 @@ $ fslmaths left-cerebellum-cortex.nii.gz -add right-cerebellum-cortex.nii.gz -bi
 $ fslmeants -i rPreventAD_963665_NAV_3D_smooth.nii.gz -m PreventAD_963665_cerebellum-cortex.nii.gz -o mean_uptake_cerebellum-cortex.txt
 ```
 
-Check the cerebellum cortex mask. Open it on top of your TEP image (`rPreventAD_963665_NAV_3D_smooth.nii.gz`).
+Check the cerebellum cortex mask, open it on top of your registered TEP image.
+
+### SUVr computation
 
 ```
 $ cat mean_uptake_cerebellum-cortex.txt
 $ fslmaths rPreventAD_963665_NAV_3D_smooth.nii.gz -div <value> rPreventAD_963665_NAV_3D_smooth_suvr.nii.gz
 ```
+
+### ROIs summary computation
 
 ```
 $ mri_segstats --ctab-default --excludeid 0 --i rPreventAD_963665_NAV_3D_smooth_suvr.nii.gz --seg PreventAD_963665_atlas.nii.gz --sum summary_suvr.stats
