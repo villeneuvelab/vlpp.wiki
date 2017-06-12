@@ -79,6 +79,7 @@ $ cp ../scripts/suj01/coregister.m .
 $ matlab -nodisplay < coregister.m
 $ gzip PreventAD_963665_T1w.nii
 $ gzip rPreventAD_963665_NAV_3D_smooth.nii
+$ fslmaths rPreventAD_963665_NAV_3D_smooth.nii.gz -nan rPreventAD_963665_NAV_3D_smooth.nii.gz
 ```
 
 The matlab command could last several minutes.
