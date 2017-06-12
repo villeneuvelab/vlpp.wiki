@@ -46,7 +46,7 @@ total 29M
 -rw-r--r-- 1 cbedetti yai-974-01 29M Jun  5 14:31 PreventAD_963665_NAV_4D.nii.gz
 ```
 
-You can view it with freeview: `$ freeview PreventAD_963665_NAV_4D.nii.gz` (change the max value to 500)
+You can view it with freeview: `$ freeview PreventAD_963665_NAV_4D.nii.gz &` (change the max value to 500)
 
 Play with the viewer. How many frames there is ? What can we say about the image ?
 
