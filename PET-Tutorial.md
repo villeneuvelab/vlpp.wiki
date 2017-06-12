@@ -65,7 +65,7 @@ $ fslmaths PreventAD_963665_NAV_4D_smooth.nii.gz -Tmean PreventAD_963665_NAV_3D_
 ```
 The first command could take several minutes, ignore the warning message.
 
-It's important to look at your data. The more the better. Open `PreventAD_963665_NAV_4D_smooth.nii.gz` and/or `PreventAD_963665_NAV_3D_smooth.nii.gz` with freeview to check if this step has been done properly.
+It's important to look at your data. The more the better. Open `PreventAD_963665_NAV_4D_smooth.nii.gz` and/or `PreventAD_963665_NAV_3D_smooth.nii.gz` to check if these steps have been done properly.
 
 # PET registration to the anatomical image
 
