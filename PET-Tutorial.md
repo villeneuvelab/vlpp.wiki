@@ -107,7 +107,7 @@ SUVr is the ratio of the SUV from two different regions within the same TEP imag
 $ fslmaths PreventAD_963665_atlas.nii.gz -thr 8 -uthr 8 -bin left-cerebellum-cortex.nii.gz
 $ fslmaths PreventAD_963665_atlas.nii.gz -thr 47 -uthr 47 -bin right-cerebellum-cortex.nii.gz
 $ fslmaths left-cerebellum-cortex.nii.gz -add right-cerebellum-cortex.nii.gz -bin PreventAD_963665_cerebellum-cortex.nii.gz
-$ fslmeants -i rPreventAD_963665_NAV_3D_smooth.nii.gz -m PreventAD_963665_cerebellum-cortex.nii.gz -o mean_uptake_cerebellum-cortex.txt
+$ fslmeants -i rPreventAD_963665_NAV_3D_smooth.nii.gz -m PreventAD_963665_cerebellum-cortex.nii.gz -o average_uptake_cerebellum-cortex.txt
 ```
 
 Check the cerebellum cortex mask, open it on top of your registered TEP image.
@@ -115,9 +115,13 @@ Check the cerebellum cortex mask, open it on top of your registered TEP image.
 ### SUVr computation
 
 ```
-$ cat mean_uptake_cerebellum-cortex.txt
+$ cat average_uptake_cerebellum-cortex.txt
 $ fslmaths rPreventAD_963665_NAV_3D_smooth.nii.gz -div <value> rPreventAD_963665_NAV_3D_smooth_suvr.nii.gz
 ```
+
+The first command print the average uptake of the cerebellum cortex. In the second command, you need to replace `<value>` by this average, it should be around `31.37`.
+
+Open the SUVr image on top of the T1w like in the TEP registration step.
 
 ### ROIs summary computation
 
