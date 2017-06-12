@@ -12,9 +12,9 @@ First, you have to setup a directory to do the tutorial, get the data and create
 
 ```
 $ cd /gs/scratch/<username>
-$ mkdir pet_tutorial
-$ cd pet_tutorial
-$ cp -R /sf1/project/yai-974-aa/users/cbedetti/pet_tutorial/* .
+$ mkdir tep_tutorial
+$ cd tep_tutorial
+$ cp -R /sf1/project/yai-974-aa/users/cbedetti/tep_tutorial/* .
 $ mkdir working_dir
 $ cd working_dir
 ```
@@ -26,7 +26,7 @@ $ ls ../data/suj01/
 PreventAD_963665_NAV_4D.mnc  PreventAD_963665_YNGVI00
 ```
 
-- `PreventAD_963665_NAV_4D.mnc`: pet data
+- `PreventAD_963665_NAV_4D.mnc`: PET data
 - `PreventAD_963665_YNGVI00`: freesurfer pipeline of the subject
 
 # Minc to NIfTI conversion
@@ -70,7 +70,7 @@ It's important to look at your data. The more the better. Open `PreventAD_963665
 
 # PET registration to the anatomical image
 
-This step transform pet data from the pet-space to the freesurfer-space.
+This step transform PET data from the PET-space to the freesurfer-space.
 
 ```
 $ mri_convert -i ../data/suj01/PreventAD_963665_YNGVI00/mri/T1.mgz -o PreventAD_963665_T1w.nii
@@ -84,18 +84,22 @@ $ fslmaths rPreventAD_963665_NAV_3D_smooth.nii.gz -nan rPreventAD_963665_NAV_3D_
 
 The matlab command could last several minutes.
 
-Open the T1w image and the registered pet image in the same viewer (`$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz &`). Select the colormap "GE Color" for the registered pet image. Play with the opacity to check the registration quality.
+Open the T1w image and the registered PET image in the same viewer (`$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz &`). Select the colormap "GE Color" for the registered pet image. Play with the opacity to check the registration quality.
 
 ### Aparc_aseg atlas
 
-Now that the pet image is in the freesurfer-space, it is possible to use the freesurfer atlas.
+Now that the pet image is in the freesurfer-space, it is possible to use freesurfer atlases.
 
 ```
 $ mri_convert -i ../data/suj01/PreventAD_963665_YNGVI00/mri/aparc+aseg.mgz -o PreventAD_963665_atlas.nii.gz
 $ freeview rPreventAD_963665_NAV_3D_smooth.nii.gz PreventAD_963665_atlas.nii.gz:colormap=lut
 ```
 
+Play with opacity. Locate the indexes of the left and right cerebellum cortex.
+
 # Standardized Uptake Value ratio (SUVr)
+
+SUVr is the ratio of the SUV from two different regions within the same PET image
 
 ```
 $ fslmaths PreventAD_963665_atlas.nii.gz -thr 8 -uthr 8 -bin left-cerebellum-cortex.nii.gz
