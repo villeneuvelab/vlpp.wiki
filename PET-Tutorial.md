@@ -86,6 +86,8 @@ Open the T1w image and the registered pet image in the same viewer (`$ freeview 
 
 ## Aparc_aseg atlas
 
+Now that the pet image is in the freesurfer-space, it is possible to use the freesurfer atlas.
+
 ```
 $ mri_convert -i ../data/suj01/PreventAD_963665_YNGVI00/mri/aparc+aseg.mgz -o PreventAD_963665_atlas.nii.gz
 $ freeview rPreventAD_963665_NAV_3D_smooth.nii.gz PreventAD_963665_atlas.nii.gz:colormap=lut
