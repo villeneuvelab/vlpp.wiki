@@ -69,7 +69,7 @@ It's important to look at your data. The more the better. Open `PreventAD_963665
 
 # PET registration to the anatomical image
 
-This step transform the pet data from the pet-space to the freesurfer-space.
+This step transform pet data from the pet-space to the freesurfer-space.
 
 ```
 $ mri_convert -i ../data/suj01/PreventAD_963665_YNGVI00/mri/T1.mgz -o PreventAD_963665_T1w.nii
@@ -78,15 +78,14 @@ $ cp ../scripts/suj01/coregister.m .
 $ matlab -nodisplay < coregister.m
 ```
 
-The matlab command could last several minutes
+The matlab command could last several minutes.
 
 ```
 $ gzip PreventAD_963665_T1w.nii
 $ gzip rPreventAD_963665_NAV_3D_smooth.nii
-$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz
 ```
 
-Play with the opacity to check the registration
+Open the T1w image and the registered pet image in the same viewer (`$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz`). Play with the opacity to check the registration quality.
 
 ## Aparc_aseg atlas
 
