@@ -36,7 +36,7 @@ The data needs to be convert to the NIfTI format to be handle by softwares like 
 ```
 $ mnc2nii -nii -short ../data/suj01/PreventAD_963665_NAV_4D.mnc PreventAD_963665_NAV_4D.nii
 $ gzip PreventAD_963665_NAV_4D.nii
-$ fslmaths PreventAD_963665_NAV_4D.nii.gz -nan
+$ fslmaths PreventAD_963665_NAV_4D.nii.gz -nan PreventAD_963665_NAV_4D.nii.gz
 ```
 
 Your image should be around ~30Mo
