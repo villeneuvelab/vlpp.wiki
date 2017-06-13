@@ -88,6 +88,8 @@ The matlab command could last several minutes.
 
 Open the T1w image and the registered TEP image in the same viewer (`$ freeview PreventAD_963665_T1w.nii.gz rPreventAD_963665_NAV_3D_smooth.nii.gz &`). Select the colormap "GE Color" for the registered TEP image. Play with the opacity to check the registration quality.
 
+![3d registration image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/registration.jpg)
+
 ### Aparc_aseg atlas
 
 Now that the TEP image is in the freesurfer-space, it is possible to use freesurfer atlases.
@@ -98,6 +100,8 @@ $ freeview rPreventAD_963665_NAV_3D_smooth.nii.gz PreventAD_963665_atlas.nii.gz:
 ```
 
 Play with opacity. Locate the indexes of the left and right cerebellum cortex.
+
+![3d atlas image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/atlas.jpg)
 
 # Standardized Uptake Value ratio (SUVr)
 
