@@ -68,6 +68,8 @@ The first command could take several minutes.
 
 It's important to look at your data. The more the better. Open `PreventAD_963665_NAV_4D_smooth.nii.gz` and/or `PreventAD_963665_NAV_3D_smooth.nii.gz` to check if these steps have been done properly.
 
+![3d smooth image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/smoothing.jpg)
+
 # TEP registration to the anatomical image
 
 This step transform TEP data from the TEP-space to the freesurfer-space.
