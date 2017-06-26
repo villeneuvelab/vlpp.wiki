@@ -8,131 +8,165 @@ Follow the instructions from [here](https://github.com/villeneuvelab/documentati
 
 ### Get the data
 
-First, you have to setup a directory to do the tutorial, get the data and create a working_dir
+First, to do the tutorial, you have to:
+- setup a directory (`pet_tutorial`)
+- get the data and create a working directory (`working_dir`)
 
 ```
 $ cd /gs/scratch/<username>
-$ mkdir tep_tutorial
-$ cd tep_tutorial
-$ cp -R /sf1/project/yai-974-aa/users/cbedetti/tep_tutorial/* .
+$ mkdir pet_tutorial
+$ cd pet_tutorial
+$ cp -R /sf1/project/yai-974-aa/projects/pet_tutorial/* .
 $ mkdir working_dir
 $ cd working_dir
 ```
 
-You can look into the data directory
+You can look into the data directory of one subject (`sub-01`) to see the different information you have:
 
 ```
-$ ls ../data/suj01/
-PreventAD_8d9NBv_NAV_4D.mnc  PreventAD_8d9NBv_YNGVI00
+$ ls ../data/sub-01/
+sub-01_freesurfer  sub-01_NAV_4D_pet.mnc
 ```
 
-- `PreventAD_8d9NBv_NAV_4D.mnc`: TEP data
-- `PreventAD_8d9NBv_YNGVI00`: freesurfer pipeline of the subject
+- `sub-01_freesurfer`: directory including the freesurfer pipeline’s outputs of the subject (anatomical information, in native space)
+- `sub-01_NAV_4D_pet.mnc`: this file contain the PET data. The extension `.mnc` refers to the _minc_ format. `NAV` is used to identify the tracer (here it is the amyloid one) and `4D` indicate that you have different frames in the file (1 frame corresponds to a specific time of acquisition, e.g. reconstructed image for the 50 to 55 min. window after injection)
 
 # Minc to NIfTI conversion
 
-The data needs to be convert to the NIfTI format to be handle by softwares like SPM
+The _minc_ format is only compatible with few softwares. Thus the data needs to be converted to the _NIfTI_ format (`.nii` extension) to be handled by neuroimaging softwares like SPM. During the tutorial, `gzip` will be used to compress or decompress data. Decompressed data have the `.nii` extension and compressed data `.nii.gz`. SPM only accepts decompressed data.
 
 ```
-$ mnc2nii -nii -short ../data/suj01/PreventAD_8d9NBv_NAV_4D.mnc PreventAD_8d9NBv_NAV_4D.nii
-$ gzip PreventAD_8d9NBv_NAV_4D.nii
-$ fslmaths PreventAD_8d9NBv_NAV_4D.nii.gz -nan PreventAD_8d9NBv_NAV_4D.nii.gz
+$ mnc2nii -nii -short ../data/sub-01/sub-01_NAV_4D_pet.mnc sub-01_NAV_4D_pet.nii
+$ gzip sub-01_NAV_4D_pet.nii
+$ fslmaths sub-01_NAV_4D_pet.nii.gz -nan sub-01_NAV_4D_pet.nii.gz
 ```
 
-Ignore the warning message, your image should be around ~30Mo
+The first line converts your data and the second line zips the _NIfTI_ file. The last command removes `NaN` (Not a number) in the data. Ignore the warning message of the last command.
+
+The image size should be around ~40Mo, you can check it as follows:
 
 ```
 $ ls -lh
-total 29M
--rw-r--r-- 1 cbedetti yai-974-01 29M Jun  5 14:31 PreventAD_8d9NBv_NAV_4D.nii.gz
+total 41M
+-rw-r--r-- 1 cbedetti yai-974-01 41M Jun 5 11:23 sub-01_NAV_4D_pet.nii.gz
 ```
 
-You can view it with freeview: `$ freeview PreventAD_8d9NBv_NAV_4D.nii.gz &` (change the max value to 500)
+You can display the image with freeview (`$ freeview sub-01_NAV_4D_pet.nii.gz &`). Change the max value to around 500 (see the viewer options on the left). Play with the viewer and display options and explore your data. [If you want to know more about freeview](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeviewGuide/FreeviewGeneralUsage)
 
-Play with the viewer. How many frames there is ? What can we say about the image ?
+<details> 
+  <summary>How many frames are there ? </summary>
+    6 frames
+</details>
+<details> 
+  <summary>What can we say about the image ? </summary>
+    _working on it_
+</details>
 
-[If you want to know more about freeview](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeviewGuide/FreeviewGeneralUsage)
+_Click to see answers_
 
-# Smoothing
+# Smoothing and averaging the frames
 
 In this step, we will do two things:
 
-- smooth the image with a gaussian kernel (fwhm=6)
-- compute the mean over time from the 4D image
+- smooth the image with a gaussian kernel (fwhm=6). As you saw, the image is highly pixelated (due to the characteristics of the acquisition). Thus images need to be smoothed prior analyses.
+- compute the mean over time from the 4D image (i.e. mean of the `n` frames to obtain a unique 3D volume for analyses/quantification of tracer uptake). Note that in some cases, you can have the entire dynamic scan from injection to the end of the scan. In that case you will take advantage of the different time frames and will not do this step.
+
+Also, in this tutorial, frames are already realigned. Subjects move during acquisition and
 
 ```
-$ fslmaths PreventAD_8d9NBv_NAV_4D.nii.gz -kernel gauss 2.548 -fmean PreventAD_8d9NBv_NAV_4D_smooth.nii.gz
-$ fslmaths PreventAD_8d9NBv_NAV_4D_smooth.nii.gz -Tmean PreventAD_8d9NBv_NAV_3D_smooth.nii.gz
+$ fslmaths sub-01_NAV_4D_pet.nii.gz -kernel gauss 2.548 -fmean sub-01_NAV_4D_pet_smooth.nii.gz
+$ fslmaths sub-01_NAV_4D_pet_smooth.nii.gz -Tmean sub-01_NAV_3D_pet_smooth.nii.gz
 ```
-The first command could take several minutes.
 
-It's important to look at your data. The more the better. Open `PreventAD_8d9NBv_NAV_4D_smooth.nii.gz` and/or `PreventAD_8d9NBv_NAV_3D_smooth.nii.gz` to check if these steps have been done properly.
+The first command can take several minutes.
+
+It's important to look at your data. The more the better. Display with `freeview` the files you just created `sub-01_NAV_4D_pet_smooth.nii.gz` and/or `sub-01_NAV_3D_pet_smooth.nii.gz` to check if these steps have been done properly.
 
 ![3d smooth image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/smoothing.jpg)
 
-# TEP registration to the anatomical image
+# PET registration to the anatomical image
 
-This step transform TEP data from the TEP-space to the freesurfer-space.
+This step transforms PET data from the PET-space to the freesurfer-space. PET data will thus be in the correct space to use anatomical data from freesurfer. This will allow to identify, for each subject, specific anatomical regions in the PET image. This anatomical information will be needed both for the scaling step (or quantitative normalization, see below) and analyses. The registration step, done with SPM, will create a new image (the coregistered one) with the prefix `r`. 
 
 ```
-$ mri_convert -i ../data/suj01/PreventAD_8d9NBv_YNGVI00/mri/T1.mgz -o PreventAD_8d9NBv_T1w.nii
-$ gzip -d PreventAD_8d9NBv_NAV_3D_smooth.nii.gz
-$ cp ../scripts/suj01/coregister.m .
-$ matlab -nodisplay < coregister.m
-$ gzip PreventAD_8d9NBv_T1w.nii
-$ gzip rPreventAD_8d9NBv_NAV_3D_smooth.nii
-$ fslmaths rPreventAD_8d9NBv_NAV_3D_smooth.nii.gz -nan rPreventAD_8d9NBv_NAV_3D_smooth.nii.gz
+$ mri_convert -i ../data/sub-01/sub-01_freesurfer/mri/T1.mgz -o sub-01_T1w.nii
+$ gzip -d sub-01_NAV_3D_pet_smooth.nii.gz
+$ cp ../scripts/sub-01/sub-01_coregister.m .
+$ matlab -nodisplay < sub-01_coregister.m
+$ gzip sub-01_NAV_3D_pet_smooth.nii
+$ gzip sub-01_T1w.nii
+$ gzip rsub-01_NAV_3D_pet_smooth.nii
+$ fslmaths rsub-01_NAV_3D_pet_smooth.nii.gz -nan rsub-01_NAV_3D_pet_smooth.nii.gz
 ```
 
-The matlab command could last several minutes.
+The matlab command can last several minutes.
 
-Open the T1w image and the registered TEP image in the same viewer (`$ freeview PreventAD_8d9NBv_T1w.nii.gz rPreventAD_8d9NBv_NAV_3D_smooth.nii.gz &`). Select the colormap "GE Color" for the registered TEP image. Play with the opacity to check the registration quality.
+Check the quality of the registration. Open the T1w image and the registered PET image in the same viewer (`$ freeview sub-01_T1w.nii.gz rsub-01_NAV_3D_pet_smooth.nii.gz &`). Select the colormap "GE Color" for the registered PET image. Play with the opacity to check the registration quality.
 
 ![3d registration image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/registration.jpg)
 
 ### Aparc_aseg atlas
 
-Now that the TEP image is in the freesurfer-space, it is possible to use freesurfer atlases.
+Now that the PET image is in the freesurfer-space, it is possible to use freesurfer atlases.
 
 ```
-$ mri_convert -i ../data/suj01/PreventAD_8d9NBv_YNGVI00/mri/aparc+aseg.mgz -o PreventAD_8d9NBv_atlas.nii.gz
-$ freeview rPreventAD_8d9NBv_NAV_3D_smooth.nii.gz PreventAD_8d9NBv_atlas.nii.gz:colormap=lut
+$ mri_convert -i ../data/sub-01/sub-01_freesurfer/mri/aparc+aseg.mgz -o sub-01_atlas.nii.gz
+$ freeview rsub-01_NAV_3D_pet_smooth.nii.gz sub-01_atlas.nii.gz:colormap=lut
 ```
 
-Play with opacity. Locate the indexes of the left and right cerebellum cortex.
+Play with the opacity option. Information about the currently displayed data can be obtained by moving the mouse over the display window or by clicking to set the cursor. As the mouse is moved in the display window, the Cursor/Mouse sections on the bottom will display information about the voxel (or volume element) under the tip of the mouse arrow. 
 
 ![3d atlas image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/atlas.jpg)
 
+<details> 
+  <summary>Which numbers correspond to the left and right cerebellum cortex ? </summary>
+    number 8 for the left cerebellum cortex and number 47 for the right cerebellum cortex
+</details>
+
 # Standardized Uptake Value ratio (SUVr)
 
-SUVr is the ratio of the SUV from two different regions within the same TEP image. In this example, we will use the cerebellum cortex as the reference region. We first need to create a mask of this region from the freesurfer atlas, then compute the SUV average inside this region and finally divide the TEP image by the average.
+Due to physiological differences, radioactivity concentration differs from one individual to another. Thus, to make the individuals comparable, a ratio is computed in which all the uptake values of the image are divided by the averaged uptake of a "reference region". The reference region is chosen for being devoid of the targeted neuropathological alteration, in our example amyloid plaques. In other words, uptake value of the reference region should reflect only this physiological binding specific to each individual. This quantitative normalization (or scaling) step gives the "Standardized Uptake Value ratio" or SUVr. 
 
-### Mask and average computation
+In this example, we will use the cerebellum cortex as a reference region. We first need to create a mask of this region from the freesurfer atlas, then compute the average uptake inside this region and finally divide the PET image by this averaged value.
 
-```
-$ fslmaths PreventAD_8d9NBv_atlas.nii.gz -thr 8 -uthr 8 -bin left-cerebellum-cortex.nii.gz
-$ fslmaths PreventAD_8d9NBv_atlas.nii.gz -thr 47 -uthr 47 -bin right-cerebellum-cortex.nii.gz
-$ fslmaths left-cerebellum-cortex.nii.gz -add right-cerebellum-cortex.nii.gz -bin PreventAD_8d9NBv_cerebellum-cortex.nii.gz
-$ fslmeants -i rPreventAD_8d9NBv_NAV_3D_smooth.nii.gz -m PreventAD_8d9NBv_cerebellum-cortex.nii.gz -o average_uptake_cerebellum-cortex.txt
-```
+The reference region may change depending on the type of analysis, tracer or other reason. For example the whole cerebellum can be used to compute the average uptake.
 
-Check the cerebellum cortex mask, open it on top of your registered TEP image.
+### Reference region creation  and average computation
 
-### SUVr computation
+Note that, to isolate the left and right cerebellum cortex from the freesurfer aparc_aseg atlas, you need to identify their index (see above) as they need to be specified in the script (i.e. `8` for the left and `47` for the right cerebellum)
 
 ```
-$ cat average_uptake_cerebellum-cortex.txt
-$ fslmaths rPreventAD_8d9NBv_NAV_3D_smooth.nii.gz -div <value> rPreventAD_8d9NBv_NAV_3D_smooth_suvr.nii.gz
+$ fslmaths sub-01_atlas.nii.gz -thr 8 -uthr 8 -bin sub-01_left-cerebellum-cortex.nii.gz
+$ fslmaths sub-01_atlas.nii.gz -thr 47 -uthr 47 -bin sub-01_right-cerebellum-cortex.nii.gz
+$ fslmaths sub-01_left-cerebellum-cortex.nii.gz -add sub-01_right-cerebellum-cortex.nii.gz -bin sub-01_cerebellum-cortex.nii.gz
+$ fslmeants -i rsub-01_NAV_3D_pet_smooth.nii.gz -m sub-01_cerebellum-cortex.nii.gz -o sub-01_average_uptake_cerebellum-cortex.txt
 ```
 
-The first command print the average uptake of the cerebellum cortex. In the second command, you need to replace `<value>` by this average, it should be around `31.37`.
+Check the cerebellum cortex mask, open it on top of your registered PET image.
 
-Open the SUVr image on top of the T1w like in the TEP registration step.
+![3d atlas image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/cerebellum.jpg)
+
+### Scaling SUVr computation
+
+PET image is divided (i.e. scaled) by the mean uptake of the reference region previously obtained.
+
+```
+$ cat sub-01_average_uptake_cerebellum-cortex.txt
+$ fslmaths rsub-01_NAV_3D_pet_smooth.nii.gz -div <value> rsub-01_NAV_3D_pet_smooth_suvr.nii.gz
+```
+
+The first command print the average uptake of the cerebellum cortex. In the second command, you need to replace `<value>` by this average, it should be around `31.37` for this example with the NAV tracer. You now have the SUVr image.
+
+Open the SUVr image on top of the T1w like in the PET registration step.
 
 ### ROIs summary computation
 
+You can now extract the SUVr from several regions. For this you need to refer to the freesurfer atlases.
+
 ```
-$ mri_segstats --ctab-default --excludeid 0 --i rPreventAD_8d9NBv_NAV_3D_smooth_suvr.nii.gz --seg PreventAD_8d9NBv_atlas.nii.gz --sum summary_suvr.stats
+$ mri_segstats --ctab-default --excludeid 0 --i rsub-01_NAV_3D_pet_smooth_suvr.nii.gz --seg sub-01_atlas.nii.gz --sum sub-01_summary_suvr.stats
 ```
 
-The mri_segstats command could last several minutes.
+The mri_segstats command can last several minutes. This freesurfer function computes several metrics (volume, mean, stddev, Minimum, Maximum and range) for each region of the atlas.
+
+Here, we obtain the mean SUVr for each freesurfer aparc+aseg region. You can use other atlases or predefined masks to computed SUVr.
