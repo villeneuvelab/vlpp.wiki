@@ -120,12 +120,7 @@ Play with the opacity option. Information about the currently displayed data can
 
 <details> 
   <summary>Which numbers correspond to the left and right cerebellum cortex ? </summary>
-  <p>
-```
-left cerebellum cortex  : 8
-right cerebellum cortex : 47
-```
-  </p>
+    number 8 for the left cerebellum cortex and number 47 for the right cerebellum cortex
 </details>
 
 # Standardized Uptake Value ratio (SUVr)
