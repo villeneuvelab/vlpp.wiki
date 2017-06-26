@@ -41,7 +41,7 @@ $ gzip sub-01_NAV_4D_pet.nii
 $ fslmaths sub-01_NAV_4D_pet.nii.gz -nan sub-01_NAV_4D_pet.nii.gz
 ```
 
-The first line converts your data and the second line zips the _NIfTI_ file. The last command removes `NaN` (Not a number) in the data. Ignore the warning message of the last command.
+The first line converts your data and the second line zips the _NIfTI_ file. The last command removes `NaN` (Not a Number) in the data. Ignore the warning message of the last command.
 
 The image size should be around ~40Mo, you can check it as follows:
 
@@ -82,7 +82,7 @@ The first command can take several minutes.
 
 It's important to look at your data. The more the better. Display with `freeview` the files you just created `sub-01_NAV_4D_pet_smooth.nii.gz` and/or `sub-01_NAV_3D_pet_smooth.nii.gz` to check if these steps have been done properly.
 
-![3d smooth image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/smoothing.jpg)
+[![3d smooth image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/smoothing.jpg)](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/smoothing.jpg)
 
 # PET registration to the anatomical image
 
@@ -167,6 +167,6 @@ You can now extract the SUVr from several regions. For this you need to refer to
 $ mri_segstats --ctab-default --excludeid 0 --i rsub-01_NAV_3D_pet_smooth_suvr.nii.gz --seg sub-01_atlas.nii.gz --sum sub-01_summary_suvr.stats
 ```
 
-The mri_segstats command can last several minutes. This freesurfer function computes several metrics (volume, mean, stddev, Minimum, Maximum and range) for each region of the atlas.
+The mri_segstats command can last several minutes. This freesurfer function computes several metrics (volume, mean, stddev, minimum, maximum and range) for each region of the atlas.
 
 Here, we obtain the mean SUVr for each freesurfer aparc+aseg region. You can use other atlases or predefined masks to computed SUVr.
