@@ -4,7 +4,7 @@ In this tutorial, commands will be given to you to execute on the server. These 
 
 ### Softwares access
 
-Follow the instructions from [here](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares)
+Follow the instructions on "How to access neuroimaging softwares" and "How to setup spm for matlab" from [here](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares)
 
 ### Get the data
 
