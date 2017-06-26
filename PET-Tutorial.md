@@ -71,7 +71,7 @@ In this step, we will do two things:
 - smooth the image with a gaussian kernel (fwhm=6). As you saw, the image is highly pixelated (due to the characteristics of the acquisition). Thus images need to be smoothed prior analyses.
 - compute the mean over time from the 4D image (i.e. mean of the `n` frames to obtain a unique 3D volume for analyses/quantification of tracer uptake). Note that in some cases, you can have the entire dynamic scan from injection to the end of the scan. In that case you will take advantage of the different time frames and will not do this step.
 
-Also, in this tutorial, frames are already realigned. Subjects move during acquisition and
+Also, subjects could move during the acquisition of the frames. Data should be motion corrected. This could be perform several ways. One way is to compute the average volume of all the frames 5 minutes post-injection and then to register all the frames to his average. In this tutorial, frames are already realigned and you don't have to perform this step.
 
 ```
 $ fslmaths sub-01_NAV_4D_pet.nii.gz -kernel gauss 2.548 -fmean sub-01_NAV_4D_pet_smooth.nii.gz
