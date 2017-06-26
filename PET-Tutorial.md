@@ -59,7 +59,7 @@ You can display the image with freeview (`$ freeview sub-01_NAV_4D_pet.nii.gz &`
 </details>
 <details> 
   <summary>What can we say about the image ? </summary>
-    _working on it_
+    The low spatial resolution and low and Signal to Noise ratio (SNr) is due to physical constrains of the scanner. To overcome that, we can smooth the images and improve SNr and spatial resolution. Spatial noise is mostly Gaussian and roughly centered around zero. If that's true, then if we average across several voxels, the noise tends to go to zero, the signal tends to stay the same and the SNr is improved. For more information: http://imaging.mrc-cbu.cam.ac.uk/imaging/PrinciplesSmoothing
 </details>
 
 _Click to see answers_
