@@ -103,7 +103,7 @@ The matlab command can last several minutes.
 
 Check the quality of the registration. Open the T1w image and the registered PET image in the same viewer (`$ freeview sub-01_T1w.nii.gz rsub-01_NAV_3D_pet_smooth.nii.gz &`). Select the colormap "GE Color" for the registered PET image. Play with the opacity to check the registration quality.
 
-![3d registration image with freeview](https://github.com/villeneuvelab/vlpp/blob/master/doc/wiki/tuto/registration.jpg)
+[![3d registration image with freeview](https://raw.githubusercontent.com/villeneuvelab/vlpp/master/doc/wiki/tuto/registration.jpg)](https://raw.githubusercontent.com/villeneuvelab/vlpp/master/doc/wiki/tuto/registration.jpg)
 
 ### Aparc_aseg atlas
 
